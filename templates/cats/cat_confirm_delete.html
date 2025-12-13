@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Cat{% endblock %}
+
+{% block content %}
+    <h2>Delete Cat</h2>
+    <p>Are you sure you want to delete the cat "<strong>{{ object.name }}</strong>"?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Confirm Delete</button>
+        <a href="{% url 'cat_list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+{% endblock %}
