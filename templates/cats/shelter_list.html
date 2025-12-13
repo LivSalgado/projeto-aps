@@ -1,11 +1,11 @@
 {% extends 'base.html' %}
 
-{% block title %}Shelters{% endblock %}
+{% block title %}Abrigos{% endblock %}
 
 {% block content %}
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>Shelters</h2>
-        <a href="{% url 'shelter_add' %}" class="btn btn-success">Add New Shelter</a>
+        <h2>Abrigos</h2>
+        <a href="{% url 'shelter_add' %}" class="btn btn-success">Adicionar Novo Abrigo</a>
     </div>
     <div class="row">
         {% for shelter in shelters %}
@@ -15,18 +15,18 @@
                         <h5 class="card-title">{{ shelter.name }}</h5>
                         <h6 class="card-subtitle mb-2 text-muted">{{ shelter.city }}</h6>
                         <p class="card-text">
-                            <strong>Owner:</strong> {{ shelter.owner_name }}<br>
-                            <strong>Phone:</strong> {{ shelter.phone_number }}<br>
-                            <strong>Address:</strong> {{ shelter.address }}
+                            <strong>Dono:</strong> {{ shelter.owner_name }}<br>
+                            <strong>Telefone:</strong> {{ shelter.phone_number }}<br>
+                            <strong>Endereço:</strong> {{ shelter.address }}
                         </p>
-                        <a href="{% url 'shelter_edit' shelter.pk %}" class="btn btn-primary btn-sm">Edit</a>
-                        <a href="{% url 'shelter_delete' shelter.pk %}" class="btn btn-danger btn-sm">Delete</a>
+                        <a href="{% url 'shelter_edit' shelter.pk %}" class="btn btn-primary btn-sm">Editar</a>
+                        <a href="{% url 'shelter_delete' shelter.pk %}" class="btn btn-danger btn-sm">Excluir</a>
                     </div>
                 </div>
             </div>
         {% empty %}
-            <p>No shelters found.</p>
+            <p>Nenhum abrigo encontrado.</p>
         {% endfor %}
     </div>
-    <a href="{% url 'home' %}" class="btn btn-secondary mt-3">Back to Home</a>
+    <a href="{% url 'home' %}" class="btn btn-secondary mt-3">Voltar para Início</a>
 {% endblock %}

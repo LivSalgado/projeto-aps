@@ -1,13 +1,13 @@
 {% extends 'base.html' %}
 
-{% block title %}Add/Edit Cat{% endblock %}
+{% block title %}Adicionar/Editar Gato{% endblock %}
 
 {% block content %}
-    <h2>{% if form.instance.pk %}Edit{% else %}Add{% endif %} Cat</h2>
+    <h2>{% if form.instance.pk %}Editar{% else %}Adicionar{% endif %} Gato</h2>
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
-        <button type="submit" class="btn btn-success">Save</button>
-        <a href="{% url 'cat_list' %}" class="btn btn-secondary">Cancel</a>
+        <button type="submit" class="btn btn-success">Salvar</button>
+        <a href="{% url 'cat_list' %}" class="btn btn-secondary">Cancelar</a>
     </form>
 {% endblock %}

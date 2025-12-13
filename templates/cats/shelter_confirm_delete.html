@@ -1,13 +1,13 @@
 {% extends 'base.html' %}
 
-{% block title %}Delete Shelter{% endblock %}
+{% block title %}Excluir Abrigo{% endblock %}
 
 {% block content %}
-    <h2>Delete Shelter</h2>
-    <p>Are you sure you want to delete the shelter "<strong>{{ object.name }}</strong>"?</p>
+    <h2>Excluir Abrigo</h2>
+    <p>Tem certeza que deseja excluir o abrigo "<strong>{{ object.name }}</strong>"?</p>
     <form method="post">
         {% csrf_token %}
-        <button type="submit" class="btn btn-danger">Confirm Delete</button>
-        <a href="{% url 'shelter_list' %}" class="btn btn-secondary">Cancel</a>
+        <button type="submit" class="btn btn-danger">Confirmar Exclusão</button>
+        <a href="{% url 'shelter_list' %}" class="btn btn-secondary">Cancelar</a>
     </form>
 {% endblock %}

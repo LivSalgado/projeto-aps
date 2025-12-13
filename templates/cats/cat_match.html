@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Encontre seu Gato Ideal{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h2 class="mb-4 text-center">Encontre seu Gato Ideal</h2>
+            <div class="card mb-4">
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            {{ form.as_p }}
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">Encontrar meu Gato!</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            {% if best_cat %}
+                <div class="alert alert-success mt-4">
+                    <h4 class="alert-heading">Encontramos um par!</h4>
+                    <p>Com base na sua descrição, achamos que <strong>{{ best_cat.name }}</strong> é o gato perfeito para você.</p>
+                    <hr>
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ best_cat.name }}</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">{{ best_cat.breed }} ({{ best_cat.age }} anos)</h6>
+                            <p class="card-text">
+                                <strong>Cor:</strong> {{ best_cat.color }}<br>
+                                <strong>Pelagem:</strong> {{ best_cat.coat }}<br>
+                                <strong>Abrigo:</strong> {{ best_cat.shelter.name }}
+                            </p>
+                            <a href="{% url 'cat_list' %}" class="btn btn-outline-primary">Ver Todos os Gatos</a>
+                        </div>
+                    </div>
+                </div>
+            {% elif error %}
+                <div class="alert alert-danger mt-4">
+                    <h4 class="alert-heading">Ops!</h4>
+                    <p>{{ error }}</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

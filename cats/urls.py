@@ -1,7 +1,7 @@
 from django.urls import path
 from .views import (
     ShelterListView, ShelterCreateView, ShelterUpdateView, ShelterDeleteView,
-    CatListView, CatCreateView, CatUpdateView, CatDeleteView
+    CatListView, CatCreateView, CatUpdateView, CatDeleteView, CatMatcherView
 )
 
 urlpatterns = [
@@ -13,4 +13,5 @@ urlpatterns = [
     path('cats/add/', CatCreateView.as_view(), name='cat_add'),
     path('cats/<int:pk>/edit/', CatUpdateView.as_view(), name='cat_edit'),
     path('cats/<int:pk>/delete/', CatDeleteView.as_view(), name='cat_delete'),
+    path('cats/match/', CatMatcherView.as_view(), name='cat_match'),
 ]

@@ -1,16 +1,16 @@
 {% extends 'base.html' %}
 
-{% block title %}Login{% endblock %}
+{% block title %}Entrar{% endblock %}
 
 {% block content %}
-    <h2>Login</h2>
+    <h2>Entrar</h2>
     {% if form.errors %}
-        <p class="error">Invalid username or password</p>
+        <p class="error">Nome de usuário ou senha inválidos</p>
     {% endif %}
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
-        <button type="submit">Login</button>
+        <button type="submit">Entrar</button>
     </form>
-    <p>Don't have an account? <a href="{% url 'register' %}">Register here</a>.</p>
+    <p>Não tem uma conta? <a href="{% url 'register' %}">Cadastre-se aqui</a>.</p>
 {% endblock %}

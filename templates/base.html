@@ -12,26 +12,29 @@
 <body>
     <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
         <div class="container">
-            <a class="navbar-brand" href="{% url 'home' %}">Cats App</a>
+            <a class="navbar-brand" href="{% url 'home' %}">App de Gatos</a>
             <div class="collapse navbar-collapse">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'shelter_list' %}">Shelters</a>
+                        <a class="nav-link" href="{% url 'shelter_list' %}">Abrigos</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'cat_list' %}">Cats</a>
+                        <a class="nav-link" href="{% url 'cat_list' %}">Gatos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold text-primary" href="{% url 'cat_match' %}">Encontre um Gato ✨</a>
                     </li>
                 </ul>
                 <div class="d-flex">
                     {% if user.is_authenticated %}
-                        <span class="navbar-text me-3">Welcome, {{ user.email }}</span>
+                        <span class="navbar-text me-3">Bem-vindo, {{ user.email }}</span>
                         <form action="{% url 'logout' %}" method="post" class="d-inline">
                             {% csrf_token %}
-                            <button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Sair</button>
                         </form>
                     {% else %}
-                        <a href="{% url 'login' %}" class="btn btn-outline-primary btn-sm me-2">Login</a>
-                        <a href="{% url 'register' %}" class="btn btn-primary btn-sm">Register</a>
+                        <a href="{% url 'login' %}" class="btn btn-outline-primary btn-sm me-2">Entrar</a>
+                        <a href="{% url 'register' %}" class="btn btn-primary btn-sm">Cadastrar</a>
                     {% endif %}
                 </div>
             </div>

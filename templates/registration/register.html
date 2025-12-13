@@ -1,13 +1,13 @@
 {% extends 'base.html' %}
 
-{% block title %}Register{% endblock %}
+{% block title %}Cadastrar{% endblock %}
 
 {% block content %}
-    <h2>Register</h2>
+    <h2>Cadastrar</h2>
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
-        <button type="submit">Register</button>
+        <button type="submit">Cadastrar</button>
     </form>
     <p>Already have an account? <a href="{% url 'login' %}">Login here</a>.</p>
 {% endblock %}
